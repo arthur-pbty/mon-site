@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil — Mon site</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="data:,">
+<style>{{ css|safe }}</style>
+</head>
+<body>
+<nav>
+<a href="/">Accueil</a><a href="/profil">Profil</a>{% if is_admin %}<a href="/admin">Admin</a>{% endif %}
+<strong>{{ username }}</strong>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Déconnexion</button></form>
+</nav>
+<main>
+<h1>Profil</h1>
+{% match message %}
+{% when Some with (m) %}<p class="success">{{ m }}</p>
+{% when None %}
+{% endmatch %}
+<p>Pseudo : <strong>{{ username }}</strong></p>
+<p class="userid">ID de compte : {{ user_id }}</p>
+
+<h2>Changer de pseudo</h2>
+<form method="post" action="/profil/username">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Nouveau pseudo<input name="username" required maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}"></label>
+<button>Enregistrer</button>
+</form>
+
+<h2>Changer de mot de passe</h2>
+<form method="post" action="/profil/password">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Mot de passe actuel<input type="password" name="old_password" required autocomplete="current-password"></label>
+<label>Nouveau mot de passe<input type="password" name="new_password" required minlength="8" autocomplete="new-password"></label>
+<button>Enregistrer</button>
+</form>
+</main>
+</body>
+</html>

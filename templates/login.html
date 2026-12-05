@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion — Mon site</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="data:,">
+<style>{{css}}</style>
+</head>
+<body>
+<nav>{{nav}}</nav>
+<main>
+<h1>Connexion</h1>
+<!--ERR-->
+<form method="post" action="/login">
+<label>Pseudo<input name="username" required maxlength="30" autocomplete="username"></label>
+<label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+<button>Se connecter</button>
+</form>
+<p>Pas de compte ? <a href="/register">Créer un compte</a></p>
+</main>
+</body>
+</html>

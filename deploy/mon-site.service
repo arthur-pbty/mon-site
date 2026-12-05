@@ -1,0 +1,26 @@
+[Unit]
+Description=Mon site
+After=network.target
+
+[Service]
+User=www-data
+ExecStart=/opt/site/mon-site
+Environment=SITE_DB=/var/lib/site/site.db
+Restart=always
+RestartSec=1
+StateDirectory=site
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallFilter=@system-service
+MemoryMax=100M
+
+[Install]
+WantedBy=multi-user.target

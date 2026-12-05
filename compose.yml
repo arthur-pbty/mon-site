@@ -1,0 +1,14 @@
+services:
+  mon-site:
+    build: .                    # ou image: tonutilisateur/mon-site:latest
+    container_name: mon-site
+    ports:
+      - "8080:8080"
+    volumes:
+      - mon-site-data:/data
+    environment:
+      SITE_ADMIN: arthur        # promotion au 1er démarrage — RETIRER ensuite
+    restart: unless-stopped
+
+volumes:
+  mon-site-data:

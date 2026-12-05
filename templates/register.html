@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inscription — Mon site</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="data:,">
+<style>{{css}}</style>
+</head>
+<body>
+<nav>{{nav}}</nav>
+<main>
+<h1>Inscription</h1>
+<!--ERR-->
+<form method="post" action="/register">
+<label>Pseudo<input name="username" required maxlength="30" pattern="[A-Za-z0-9._\-]{3,30}" autocomplete="username"></label>
+<label>Mot de passe (8 caractères min.)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+<label>Confirmer le mot de passe<input type="password" name="password2" required minlength="8" autocomplete="new-password"></label>
+<button>Créer mon compte</button>
+</form>
+</main>
+</body>
+</html>

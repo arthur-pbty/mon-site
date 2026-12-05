@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administration — Mon site</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1a1a1a">
+<link rel="icon" href="data:,">
+<style>{{ css|safe }}</style>
+</head>
+<body>
+<nav>
+<a href="/">Accueil</a><a href="/profil">Profil</a><a href="/admin">Admin</a>
+<strong>{{ username }}</strong>
+<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link">Déconnexion</button></form>
+</nav>
+<main>
+<h1>Administration</h1>
+{% match message %}
+{% when Some with (m) %}<p class="success">{{ m }}</p>
+{% when None %}
+{% endmatch %}
+
+<h2>Créer une page</h2>
+<form method="post" action="/admin/pages" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Chemin de la page (ex. /chateaux ou /chateaux/maison)<input name="path" required maxlength="100" placeholder="/chateaux"></label>
+<label>Fichier HTML<input type="file" name="html" required accept=".html,text/html"></label>
+<button>Enregistrer</button>
+</form>
+
+<h2>Pages existantes</h2>
+{% if pages.is_empty() %}<p>Aucune page pour le moment.</p>{% endif %}
+{% for p in pages %}
+<section class="page-item">
+<p><a href="{{ p.path }}"><strong>{{ p.path }}</strong></a> <span class="userid">modifiée le {{ p.updated }}</span></p>
+<form method="post" action="/admin/pages" enctype="multipart/form-data">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="path" value="{{ p.path }}">
+<label>Remplacer par un nouveau fichier HTML<input type="file" name="html" required accept=".html,text/html"></label>
+<button>Remplacer</button>
+</form>
+<form method="post" action="/admin/pages/delete">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="path" value="{{ p.path }}">
+<button>Supprimer</button>
+</form>
+</section>
+{% endfor %}
+</main>
+</body>
+</html>

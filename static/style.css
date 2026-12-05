@@ -1,0 +1,23 @@
+* { margin: 0; box-sizing: border-box; }
+body { font: 100%/1.5 system-ui, sans-serif; max-width: 40rem; margin-inline: auto; padding: 2rem; }
+nav { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+nav form { display: inline; margin: 0; padding: 0; border: 0; }
+a { color: #06c; }
+h1 { margin-bottom: 1rem; }
+h2 { margin: 1.5rem 0 .5rem; font-size: 1.1rem; }
+form { display: grid; gap: 1rem; max-width: 22rem; margin: .5rem 0 2rem; padding: 1.25rem; border: 1px solid #ccc; border-radius: 8px; }
+label { display: grid; gap: .25rem; }
+input { padding: .5rem; border: 1px solid #ccc; border-radius: 4px; font: inherit; }
+button { padding: .5rem 1rem; border: 0; border-radius: 4px; background: #06c; color: #fff; font: inherit; cursor: pointer; }
+button.link { background: none; color: #06c; padding: 0; }
+.error { color: #c00; margin-bottom: 1rem; }
+.success { color: #080; margin-bottom: 1rem; }
+.userid { font-family: ui-monospace, monospace; font-size: .85em; color: #888; word-break: break-all; }
+.page-item { margin: 1.25rem 0; padding: 1rem; border: 1px solid #ccc; border-radius: 8px; }
+.page-item form { margin: .75rem 0 0; }
+@media (prefers-color-scheme: dark) {
+    body { background: #1a1a1a; color: #eee; }
+    a, button.link { color: #7af; }
+    form, .page-item { border-color: #444; }
+    input { background: #222; color: #eee; border-color: #555; }
+}
